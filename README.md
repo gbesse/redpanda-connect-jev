@@ -108,3 +108,12 @@ FR : Appliquer le préflight strict aux messages unitaires et compter les octets
 EN: Apply strict preflight to single messages and count UTF-8 bytes before provider calls.
 
 ES: Aplicar preflight estricto a mensajes individuales y contar bytes UTF-8 antes de llamadas proveedor.
+
+
+## Mise à jour / Update / Actualización
+
+Le budget cumulé du lot est plafonné à 2 Mo avant le premier appel de décision.
+
+Cap cumulative batch input at 2 MB before the first decision call.
+
+Limitar la entrada acumulada del lote a 2 MB antes de la primera llamada de decisión.
