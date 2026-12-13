@@ -24,8 +24,12 @@ def enrich_batch(payloads, *, evaluate=decide, api_key=None):
             out[key]=value
         return out
     def invalid_constant(value):raise ValueError(error)
+    batch_bytes = 0
     for payload in payloads:
         if not isinstance(payload,(bytes,str))or len(payload.encode('utf8')if isinstance(payload,str)else payload)>100000:raise ValueError(error)
+        batch_bytes += len(payload.encode("utf-8") if isinstance(payload,str) else payload)
+        if batch_bytes > 2_000_000:
+            raise ValueError("Lot trop volumineux / Batch too large / Lote demasiado grande")
         record=json.loads(payload,object_pairs_hook=unique,parse_constant=invalid_constant)
         if isinstance(record,dict)and'jev'in record:raise ValueError('Champ réservé jev existant / reserved jev field already exists / Campo reservado jev existente')
         if not isinstance(record,dict) or not isinstance(record.get(field),str)or not record[field].strip()or len(record[field])>16000:raise ValueError(error)
